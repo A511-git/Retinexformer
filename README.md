@@ -133,9 +133,47 @@ Feel free to check the [Codalab leaderboard](https://codalab.lisn.upsaclay.fr/co
 
 ## 1. Create Environment
 
+### Local virtualenv
+
+Use this for the Gradio demo. Python 3.10 is the tested version. Training and benchmark installs stay in Sections 1.1 and 1.2.
+
+Windows PowerShell, from the repository root:
+
+```powershell
+py -3.10 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -e .
+.\.venv\Scripts\Activate.ps1
+python app.py
+```
+
+macOS or Linux:
+
+```bash
+python3.10 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -e .
+python app.py
+```
+
+`pip install -e .` reads `pyproject.toml` and installs Gradio 5.50.0, PyTorch, einops, NumPy, Pillow and PyYAML. The same pins are in `requirements-demo.txt`. Open **http://127.0.0.1:7862**. Download checkpoints from Section 3 when you want to enhance an image.
+
+For a CPU-only PyTorch wheel, install it with the virtualenv's Python before `pip install -e .`:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+```
+
+```bash
+.venv/bin/python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+```
+
+### Conda environments for training
+
 We suggest you use pytorch 1.11 to re-implement the results in our ICCV 2023 paper and pytorch 2 to re-implement the results in NTIRE 2024 Challenge because pytorch 2 can save more memory in mix-precision training.
 
-Both environments below use Python 3.10 so they can also run the Gradio inference demo in Section 3.1. `requirements-demo.txt` installs the shared demo dependencies without upgrading an already installed PyTorch 1.11 or 2.x. NumPy is pinned to 1.26.4 and MKL below 2024.1 to avoid binary compatibility and PyTorch import errors in these Conda environments. Setuptools is pinned to support the legacy BasicSR installation command below. See the [command validation report](docs/readme-validation.md) for tested versions, results and coverage limits.
+Both environments below use Python 3.10 so they can also run the Gradio inference demo in Section 3.1. `requirements-demo.txt` installs the shared demo dependencies without upgrading an already installed PyTorch 1.11 or 2.x. `python setup.py develop --no_cuda_ext` reads those same dependencies from `pyproject.toml` and reuses the copies this pip command already installed. NumPy is pinned to 1.26.4 and MKL below 2024.1 to avoid binary compatibility and PyTorch import errors in these Conda environments. Setuptools is pinned to support the legacy BasicSR installation command below. See the [command validation report](docs/readme-validation.md) for tested versions, results and coverage limits.
 
 ### 1.1 Install the environment with Pytorch 1.11
 
@@ -437,12 +475,13 @@ Download our models from [Baidu Disk](https://pan.baidu.com/s/13zNqyKuxvLBiQunIx
 
 Try the [online demo on Hugging Face](https://huggingface.co/spaces/CaiYuanhao/Retinexformer), or run it locally as follows.
 
-After installing the environment in Section 1.1 or 1.2 and placing the downloaded models in `pretrained_weights`, launch the demo from the repository root:
+After the virtualenv in Section 1, or a Conda install from Section 1.1 or 1.2, place the downloaded models in `pretrained_weights` and launch the demo from the repository root:
 
 ```bash
-conda activate Retinexformer  # or: conda activate torch2
 python app.py
 ```
+
+Activate the virtualenv first (`.\.venv\Scripts\Activate.ps1` on Windows, `source .venv/bin/activate` on macOS and Linux), or use `conda activate Retinexformer` / `conda activate torch2`.
 
 Open **http://127.0.0.1:7862**, upload an image or click a bundled example, choose a model, and click **Enhance image**. Use the download icon to save the result as a PNG.
 

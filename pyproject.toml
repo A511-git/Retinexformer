@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "retinexformer"
+dynamic = ["version", "license", "authors", "keywords", "classifiers", "urls"]
+description = "Retinexformer low-light enhancement and local Gradio demo"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=1.11",
+    "gradio==5.50.0",
+    "einops>=0.6",
+    "numpy>=1.24,<2",
+    "Pillow>=10,<12",
+    "PyYAML>=6",
+]
+
+[tool.hatch.version]
+path = "VERSION"
+pattern = "(?P<version>\\S+)"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["app.py"]

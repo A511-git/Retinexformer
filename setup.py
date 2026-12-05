@@ -13,13 +13,6 @@ from torch.utils.cpp_extension import (BuildExtension, CppExtension,
 version_file = 'basicsr/version.py'
 
 
-def readme():
-    return ''
-    # with open('README.md', encoding='utf-8') as f:
-    #     content = f.read()
-    # return content
-
-
 def get_git_hash():
 
     def _minimal_ext_cmd(cmd):
@@ -113,14 +106,6 @@ def make_cuda_ext(name, module, sources, sources_cuda=None):
         extra_compile_args=extra_compile_args)
 
 
-def get_requirements(filename='requirements.txt'):
-    return []
-    here = os.path.dirname(os.path.realpath(__file__))
-    with open(os.path.join(here, filename), 'r') as f:
-        requires = [line.replace('\n', '') for line in f.readlines()]
-    return requires
-
-
 if __name__ == '__main__':
     if '--no_cuda_ext' in sys.argv:
         ext_modules = []
@@ -148,11 +133,10 @@ if __name__ == '__main__':
         ]
 
     write_version_py()
+    # Name, description, readme and dependencies live in pyproject.toml.
+    # Version stays here so this legacy command can append the git hash.
     setup(
-        name='basicsr',
         version=get_version(),
-        description='Open Source Image and Video Super-Resolution Toolbox',
-        long_description=readme(),
         author='Xintao Wang',
         author_email='xintao.wang@outlook.com',
         keywords='computer vision, restoration, super resolution',
@@ -170,7 +154,6 @@ if __name__ == '__main__':
         ],
         license='Apache License 2.0',
         setup_requires=['cython', 'numpy'],
-        install_requires=get_requirements(),
         ext_modules=ext_modules,
         cmdclass={'build_ext': BuildExtension},
         zip_safe=False)
